@@ -139,7 +139,13 @@ function RootShell({ children }: { children: ReactNode }) {
         <HeadContent />
       </head>
       <body>
-        {children}
+        <div aria-hidden className="ambient-layer">
+          <span className="ambient-orb ambient-orb--steel" />
+          <span className="ambient-orb ambient-orb--indigo" />
+          <span className="ambient-orb ambient-orb--cyan" />
+          <div className="film-grain" />
+        </div>
+        <div className="app-content-layer">{children}</div>
         <Scripts />
       </body>
     </html>

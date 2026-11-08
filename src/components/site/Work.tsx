@@ -1,6 +1,7 @@
 import { motion, AnimatePresence } from "motion/react";
 import { ArrowUpRight } from "lucide-react";
 import { Link } from "@tanstack/react-router";
+import { useEffect, useRef, useState, type ReactNode } from "react";
 
 import { Reveal, SectionLabel } from "@/components/Reveal";
 import { categories, projects } from "@/lib/projects";
@@ -11,6 +12,64 @@ const spanClass: Record<string, string> = {
   regular: "md:col-span-2",
 };
 
+function AmbientThumbnailCard({ src, children }: { src: string; children: ReactNode }) {
+  const wrapperRef = useRef<HTMLDivElement>(null);
+  const [nearViewport, setNearViewport] = useState(false);
+  const [glowVisible, setGlowVisible] = useState(false);
+
+  useEffect(() => {
+    const wrapper = wrapperRef.current;
+    if (!wrapper) return;
+    if (typeof IntersectionObserver === "undefined") {
+      setNearViewport(true);
+      setGlowVisible(true);
+      return;
+    }
+
+    let frame = 0;
+    let removalTimer: number | undefined;
+    const observer = new IntersectionObserver(([entry]) => {
+      if (!entry) return;
+      if (entry.isIntersecting) {
+        if (removalTimer !== undefined) window.clearTimeout(removalTimer);
+        setNearViewport(true);
+        setGlowVisible(false);
+        cancelAnimationFrame(frame);
+        frame = requestAnimationFrame(() => setGlowVisible(true));
+      } else {
+        cancelAnimationFrame(frame);
+        setGlowVisible(false);
+        removalTimer = window.setTimeout(() => setNearViewport(false), 600);
+      }
+    }, { rootMargin: "100% 0px" });
+
+    observer.observe(wrapper);
+    return () => {
+      observer.disconnect();
+      cancelAnimationFrame(frame);
+      if (removalTimer !== undefined) window.clearTimeout(removalTimer);
+    };
+  }, []);
+
+  return (
+    <div
+      ref={wrapperRef}
+      className="thumbnail-card-shell"
+      data-glow-visible={glowVisible ? "true" : undefined}
+    >
+      {nearViewport && (
+        <img
+          aria-hidden="true"
+          alt=""
+          src={src}
+          decoding="async"
+          className="thumbnail-ambient-glow"
+        />
+      )}
+      {children}
+    </div>
+  );
+}
 
 export function Work({
   filter,
@@ -105,36 +164,38 @@ export function Work({
                 className={`group ${spanClass[item.span]} [perspective:1200px] [will-change:transform]`}
               >
                 <div>
-                  <Link
-                    to="/work/$slug"
-                    params={{ slug: item.slug }}
-                    data-cursor="view"
-                    className="block"
-                  >
-                    <div className="card-hover">
-                      <div className="card-frame relative overflow-hidden rounded-2xl border border-border bg-ink aspect-[16/9]">
-                        <img
-                          src={item.src}
-                          alt={thumbnailAlt(item)}
-                          loading="lazy"
-                          decoding="async"
-                          width={1280}
-                          height={720}
-                          className="card-image-reveal h-full w-full object-cover"
-                        />
-                      </div>
-                      <div className="grid grid-cols-[minmax(0,1fr)_auto] items-center gap-4 px-1 pt-5 pb-2">
-                        <div className="min-w-0">
-                          <h3 className="truncate text-lg font-bold tracking-[0.015em]">{item.title}</h3>
-                          <p className="mt-1 truncate text-sm tracking-wide text-muted-foreground">
-                            {item.category} · {item.year}
-                            {item.concept && <span className="ml-2 inline-block rounded border border-border px-1.5 py-0.5 text-[10px] text-subtle">Concept</span>}
-                          </p>
+                  <AmbientThumbnailCard src={item.src}>
+                    <Link
+                      to="/work/$slug"
+                      params={{ slug: item.slug }}
+                      data-cursor="view"
+                      className="block"
+                    >
+                      <div className="card-hover">
+                        <div className="card-frame relative aspect-[16/9] overflow-hidden rounded-2xl border border-border bg-ink">
+                          <img
+                            src={item.src}
+                            alt={thumbnailAlt(item)}
+                            loading="lazy"
+                            decoding="async"
+                            width={1280}
+                            height={720}
+                            className="card-image-reveal h-full w-full object-cover"
+                          />
                         </div>
-                        <ArrowUpRight className="card-arrow h-5 w-5 shrink-0 text-subtle" />
+                        <div className="grid grid-cols-[minmax(0,1fr)_auto] items-center gap-4 px-1 pt-5 pb-2">
+                          <div className="min-w-0">
+                            <h3 className="truncate text-lg font-bold tracking-[0.015em]">{item.title}</h3>
+                            <p className="mt-1 truncate text-sm tracking-wide text-muted-foreground">
+                              {item.category} · {item.year}
+                              {item.concept && <span className="ml-2 inline-block rounded border border-border px-1.5 py-0.5 text-[10px] text-subtle">Concept</span>}
+                            </p>
+                          </div>
+                          <ArrowUpRight className="card-arrow h-5 w-5 shrink-0 text-subtle" />
+                        </div>
                       </div>
-                    </div>
-                  </Link>
+                    </Link>
+                  </AmbientThumbnailCard>
                   {videoDetails(item) && (
                     <div className="mt-2 flex items-center gap-3 px-1 text-xs text-muted-foreground">
                       <a href={videoDetails(item)?.url} target="_blank" rel="noopener noreferrer" className="underline underline-offset-4">Watch video</a>
