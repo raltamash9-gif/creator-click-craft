@@ -1,6 +1,3 @@
-# Current request
-- [ ] Revert the background and thumbnail-glow changes from the latest uploaded brief.
-
 # Homepage visual fixes
 - [x] Remove square Trusted By outlines while preserving rounded hover and keyboard focus.
 - [x] Standardize below-hero section spacing without changing internal spacing.
