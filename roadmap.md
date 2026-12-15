@@ -10,3 +10,8 @@
 - [ ] Apply the restricted accent and add About navigation.
 - [ ] Add descriptive thumbnail alt text, unique sharing metadata and self-referencing canonicals.
 - [ ] Verify desktop/mobile content, links, and case-study metadata.
+
+# The Oni Chronicles project
+- [ ] Add the original thumbnail and project details to the portfolio.
+- [ ] Present the creative direction, six-step timeline, and project-specific sharing metadata.
+- [ ] Verify the featured card and case study on desktop and mobile.

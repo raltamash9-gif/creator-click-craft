@@ -17,6 +17,7 @@ import nvidiaDownfallAsset from "@/assets/nvidia-downfall.png.asset.json";
 import schwererGustavAsset from "@/assets/schwerer-gustav.png.asset.json";
 import chatGptAsset from "@/assets/prompt-to-profit-4k.png.asset.json";
 import shopifyAgencyAsset from "@/assets/shopify-agency-4k.png.asset.json";
+import oniChroniclesAsset from "@/assets/the-oni-chronicles.webp.asset.json";
 
 export const categories = ["All", "Documentary", "Gaming", "Technology", "Animation"] as const;
 
@@ -50,6 +51,8 @@ export type Project = {
   tools: string[];
   layers: { name: string; body: string }[];
   processLabel?: string;
+  descriptor?: string;
+  processSteps?: { title: string; body: string }[];
   concept?: boolean;
   videoUrl?: string;
   viewCount?: number;
@@ -124,6 +127,45 @@ export const projects: Project[] = [
       { name: "AI refinement", body: "Ran the finished frame through Nano Banana Pro in Google Flow to enhance textures, detail and overall image quality." },
     ],
     related: ["prompt-to-profit-chatgpt", "nvidia-downfall-investigation", "master-coding"],
+  },
+  {
+    slug: "the-oni-chronicles",
+    title: "The Oni Chronicles",
+    descriptor: "Cinematic Dark Fantasy | YouTube Thumbnail Concept",
+    concept: true,
+    category: "Animation",
+    channel: "Portfolio piece",
+    year: "2026",
+    src: oniChroniclesAsset.url,
+    span: "regular",
+    overview:
+      "An AI-assisted cinematic thumbnail concept for The Oni Chronicles, a Japanese dark-fantasy story revolving around two brothers, their conflicting ideologies, and the power of the Oni spirit.\n\nThe creative direction focuses on Shiro's half-human, half-Oni transformation, bringing together Japanese fantasy aesthetics, dramatic character composition, and cinematic movie-poster typography.",
+    challenge:
+      "The creative challenge was to keep Shiro's half-human, half-Oni transformation dominant while the two brothers, Japanese setting, dramatic lighting, and ornate title remain clear at thumbnail size.",
+    challengePoints: [
+      "Keep Shiro central, with the other two characters framing him",
+      "Balance red Oni energy with moonlight and warm lantern illumination",
+      "Make the metallic fantasy title read clearly within the composition",
+    ],
+    thinking: [
+      { heading: "Character hierarchy", body: "Shiro occupies the central foreground, with the other two characters framing him." },
+      { heading: "Demonic transformation", body: "Red Oni energy, glowing eyes, and organic demonic features establish the central visual hook." },
+      { heading: "Japanese atmosphere", body: "Traditional wooden architecture, tiled rooftops, Japanese lanterns, maple leaves, and a moonlit night setting ground the scene." },
+      { heading: "Cinematic lighting", body: "Cool moonlight balances warm lantern illumination and subtle red highlights." },
+      { heading: "Typography", body: "A custom-looking metallic fantasy title treatment pairs aged silver textures with restrained red accents." },
+    ],
+    tools: ["Google Flow"],
+    layers: [],
+    processLabel: "Creative Process",
+    processSteps: [
+      { title: "Story and concept development", body: "Studied the story brief and identified the strongest visual hook." },
+      { title: "Composition exploration", body: "Established the three-character arrangement and Shiro's central dominance." },
+      { title: "AI-assisted visual generation", body: "Developed the characters and Japanese fantasy environment using Google Flow." },
+      { title: "Typography development", body: "Created a separate metallic fantasy title treatment for “THE ONI CHRONICLES”." },
+      { title: "Visual refinement", body: "Iteratively refined lighting, contrast, moonlight, atmospheric fog, demonic energy, and integration between the characters and background." },
+      { title: "Final composition", body: "Combined the visual elements into a cohesive cinematic thumbnail." },
+    ],
+    related: ["death-note-split", "rick-and-morty-entire-story", "flash-speed-force-flashpoint"],
   },
   {
     slug: "alexander-the-great",

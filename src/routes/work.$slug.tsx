@@ -9,7 +9,6 @@ import { Footer } from "@/components/site/Contact";
 import { Reveal, SectionLabel } from "@/components/Reveal";
 import { getProject, projects, type Project } from "@/lib/projects";
 import { thumbnailAlt } from "@/lib/project-presentation";
-import socialCover from "@/assets/altamash-social-share.jpg.asset.json";
 
 export const Route = createFileRoute("/work/$slug")({
   loader: ({ params }) => {
@@ -26,9 +25,10 @@ export const Route = createFileRoute("/work/$slug")({
         ],
       };
     }
-    const t = `${loaderData.project.title} — Thumbnail Case Study | Altamash Design Portfolio`;
-    const d = loaderData.project.overview.slice(0, 155);
+    const t = `${loaderData.project.title} — Thumbnail Case Study | ALTAMASH Design Portfolio`;
+    const d = `${loaderData.project.descriptor ? `${loaderData.project.descriptor}. ` : ""}${loaderData.project.overview}`.slice(0, 155);
     const url = `https://altamashportfolio.lovable.app/work/${encodeURIComponent(params.slug)}`;
+    const imageUrl = new URL(loaderData.project.src, "https://altamashportfolio.lovable.app").href;
     return {
       meta: [
         { title: t },
@@ -40,8 +40,8 @@ export const Route = createFileRoute("/work/$slug")({
         { name: "twitter:card", content: "summary_large_image" },
         { name: "twitter:title", content: t },
         { name: "twitter:description", content: d },
-        { property: "og:image", content: `https://altamashportfolio.lovable.app${socialCover.url}` },
-        { name: "twitter:image", content: `https://altamashportfolio.lovable.app${socialCover.url}` },
+        { property: "og:image", content: imageUrl },
+        { name: "twitter:image", content: imageUrl },
       ],
       links: [{ rel: "canonical", href: url }],
     };
@@ -89,15 +89,15 @@ function CaseStudyPage() {
               initial={{ opacity: 0, scale: 0.95, y: 20 }}
               animate={{ opacity: 1, scale: 1, y: 0 }}
               transition={{ duration: 0.8, delay: 0.2, ease: "easeOut" }}
-              className="shadow-lift mt-8 flex items-center justify-center rounded-[2rem] border border-border bg-ink p-6 lg:min-h-[500px]"
+              className={`shadow-lift mt-8 flex items-center justify-center overflow-hidden rounded-[2rem] border border-border bg-ink ${project.processSteps ? "aspect-video p-0" : "p-6 lg:min-h-[500px]"}`}
             >
               <img
                 src={project.src}
                 alt={thumbnailAlt(project)}
                 decoding="async"
-                width={1280}
-                height={720}
-                className="h-auto max-h-[70vh] w-full object-contain"
+                width={1920}
+                height={1080}
+                className={project.processSteps ? "h-full w-full object-contain" : "h-auto max-h-[70vh] w-full object-contain"}
               />
             </motion.div>
           </Reveal>
@@ -111,6 +111,11 @@ function CaseStudyPage() {
               <h1 className="max-w-3xl text-[clamp(2.4rem,5vw,4.4rem)] leading-[1.02] font-extrabold">
                 {project.title}
               </h1>
+              {project.descriptor && (
+                <p className="mt-4 max-w-2xl text-sm leading-relaxed tracking-wide text-muted-foreground lg:text-base">
+                  {project.descriptor}
+                </p>
+              )}
               <div className="flex flex-wrap gap-2">
                 {[project.category, project.channel, project.year].map((tag) => (
                   <span
@@ -130,9 +135,11 @@ function CaseStudyPage() {
           <div className="shell grid gap-12 lg:grid-cols-2 lg:gap-20">
             <Reveal>
               <SectionLabel>Project Overview</SectionLabel>
-              <p className="mt-6 text-lg leading-relaxed text-muted-foreground">
-                {project.overview}
-              </p>
+              <div className="mt-6 space-y-4 text-lg leading-relaxed text-muted-foreground">
+                {project.overview.split("\n\n").map((paragraph) => (
+                  <p key={paragraph}>{paragraph}</p>
+                ))}
+              </div>
             </Reveal>
             <Reveal delay={0.08}>
               <SectionLabel>Creative Challenge</SectionLabel>
@@ -186,21 +193,39 @@ function CaseStudyPage() {
             <Reveal>
               <SectionLabel>{project.processLabel ?? "Visual Breakdown"}</SectionLabel>
               <div className="mt-6 grid gap-8 lg:grid-cols-[minmax(0,1fr)_auto] lg:items-end">
-                <h2 className="max-w-2xl text-[clamp(2rem,3.6vw,3.2rem)] leading-[1.05] font-extrabold">
-                  How the composite was built.
+              <h2 className="max-w-2xl text-[clamp(2rem,3.6vw,3.2rem)] leading-[1.05] font-extrabold">
+                {project.processSteps ? "From story to final frame." : "How the composite was built."}
                 </h2>
-                <button
-                  type="button"
-                  data-cursor="button"
-                  onClick={() => setRevealed((v) => !v)}
-                  className="hover:shadow-glow inline-flex w-fit items-center gap-2 rounded-full bg-primary px-6 py-3 text-sm font-medium text-primary-foreground transition-[transform,opacity,color,background-color,border-color] duration-300 hover:scale-[1.03] hover:bg-accent"
-                >
-                  <Wand2 className="h-4 w-4" />
-                  {revealed ? "Hide Design Process" : "Reveal Design Process"}
-                </button>
+                {!project.processSteps && (
+                  <button
+                    type="button"
+                    data-cursor="button"
+                    onClick={() => setRevealed((v) => !v)}
+                    className="hover:shadow-glow inline-flex w-fit items-center gap-2 rounded-full bg-primary px-6 py-3 text-sm font-medium text-primary-foreground transition-[transform,opacity,color,background-color,border-color] duration-300 hover:scale-[1.03] hover:bg-accent"
+                  >
+                    <Wand2 className="h-4 w-4" />
+                    {revealed ? "Hide Design Process" : "Reveal Design Process"}
+                  </button>
+                )}
               </div>
             </Reveal>
 
+            {project.processSteps ? (
+              <ol className="mt-12">
+                {project.processSteps.map((step, i) => (
+                  <li
+                    key={step.title}
+                    className="relative grid gap-2 border-l border-border pb-8 pl-8 last:border-transparent sm:grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)] sm:gap-8 sm:pb-10"
+                  >
+                    <span className="absolute -left-2 top-1 grid h-4 w-4 place-items-center rounded-full border border-border bg-background text-[8px] font-semibold text-muted-foreground">
+                      {String(i + 1).padStart(2, "0")}
+                    </span>
+                    <h3 className="text-base font-bold tracking-[0.015em]">{step.title}</h3>
+                    <p className="text-sm leading-relaxed text-muted-foreground">{step.body}</p>
+                  </li>
+                ))}
+              </ol>
+            ) : (
             <div className="mt-12 grid gap-10 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] lg:gap-16">
               <div className="shadow-lift relative aspect-[16/9] overflow-hidden rounded-3xl border border-border bg-ink">
                 <img
@@ -261,6 +286,7 @@ function CaseStudyPage() {
                 ))}
               </ol>
             </div>
+            )}
           </div>
         </section>
 

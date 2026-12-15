@@ -14,3 +14,4 @@
 - Homepage outer section rhythm is controlled by a shared responsive CSS token scoped below the hero; retain component-level heading/content margins so spacing adjustments never alter internal layouts or case-study pages.
 - Project card presentation uses shared browser-safe helpers for thumbnail descriptions and optional safe video URLs; keep video/view counts conditional on a supplied URL to avoid invented results.
 - About and testimonial additions are static components without motion wrappers; use separate lightweight share-cover renditions while keeping uploaded original artwork untouched.
+- Optional project descriptors and process timelines belong in project data and render only on their matching case-study page, keeping shared project layouts unchanged.

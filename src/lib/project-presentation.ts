@@ -1,5 +1,6 @@
 const descriptions: Record<string, string> = {
   "stop-hiring-wrong-shopify-agency": "A man beside smartphone agency comparison cards, notification panels and a rising revenue chart",
+  "the-oni-chronicles": "Three brothers in a moonlit Japanese village, with the central figure transformed by red Oni energy beneath a metallic fantasy title",
   "alexander-the-great": "Alexander commanding an army in a firelit, oil-painting-style battle scene",
   "prompt-to-profit-chatgpt": "A smiling man between emerald AI earnings dashboards and project-management panels",
   "snake-island": "A cinematic island survival composition featuring snakes",
