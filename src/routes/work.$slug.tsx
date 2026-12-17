@@ -169,7 +169,7 @@ function CaseStudyPage() {
         <section className="py-24 lg:py-32">
           <div className="shell">
             <Reveal>
-              <SectionLabel>Design Thinking</SectionLabel>
+              <SectionLabel>{project.processSteps ? "Creative Direction" : "Design Thinking"}</SectionLabel>
               <h2 className="mt-6 max-w-2xl text-[clamp(2rem,3.6vw,3.2rem)] leading-[1.05] font-extrabold">
                 Why every decision was made.
               </h2>
